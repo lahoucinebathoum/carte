@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composant Carte de Prix</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .card {
+    width: 300px;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .price {
+    font-size: 18px;
+    color: green;
+    margin-bottom: 15px;
+  }
+
+  .features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+  }
+
+  .features li {
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .btn {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: darkblue;
+  }
+
+  @media (max-width: 350px) {
+    .card {
+      width: 90%;
+      padding: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="cards-container"></div>
+
+<script>
+// Fonction pour créer une carte réutilisable
+function Card(title, price, features) {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const cardTitle = document.createElement('h2');
+  cardTitle.className = 'title';
+  cardTitle.textContent = title;
+  card.appendChild(cardTitle);
+
+  const cardPrice = document.createElement('p');
+  cardPrice.className = 'price';
+  cardPrice.textContent = price;
+  card.appendChild(cardPrice);
+
+  const featureList = document.createElement('ul');
+  featureList.className = 'features';
+  features.forEach(f => {
+    const li = document.createElement('li');
+    li.textContent = f;
+    featureList.appendChild(li);
+  });
+  card.appendChild(featureList);
+
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = 'Start Trial';
+  card.appendChild(btn);
+
+  return card;
+}
+
+// Exemple d'utilisation
+const container = document.getElementById('cards-container');
+
+container.appendChild(Card(
+  'Basic Plan',
+  '$9.99 /month',
+  ['1 GB Storage', 'Basic Support', 'All Core Features']
+));
+
+container.appendChild(Card(
+  'Pro Plan',
+  '$19.99 /month',
+  ['10 GB Storage', 'Priority Support', 'All Pro Features']
+));
+</script>
+
+</body>
+</html>
